@@ -1,6 +1,6 @@
 import { requireRole } from "@/features/auth/lib/auth-session";
 import { prisma } from "@/lib/prisma";
-import { SuperAdminDashboard } from "@/features/superAdmin/components/SuperAdminDashboard";
+import { SuperAdminDashboard } from "@/features/superadmin/components/SuperAdminDashboard";
 
 interface SuperAdminPageProps {
   searchParams: Promise<{ updated?: string; error?: string }>;

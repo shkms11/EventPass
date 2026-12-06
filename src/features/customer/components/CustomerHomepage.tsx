@@ -1,1 +1,0 @@
-//it's landing page for customer after login
