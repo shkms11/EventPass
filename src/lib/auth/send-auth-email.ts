@@ -1,5 +1,3 @@
-import { after } from "next/server";
-
 interface AuthEmail {
   to: string;
   subject: string;
@@ -7,7 +5,12 @@ interface AuthEmail {
   action: "reset" | "verify";
 }
 
-export function sendAuthEmail({ to, subject, url, action }: AuthEmail): void {
+export async function sendAuthEmail({
+  to,
+  subject,
+  url,
+  action,
+}: AuthEmail): Promise<void> {
   if (process.env.NODE_ENV !== "production") {
     if (process.env.NODE_ENV === "development") {
       console.info(`[EventPass ${action} email] ${to}: ${url}`);
@@ -24,23 +27,21 @@ export function sendAuthEmail({ to, subject, url, action }: AuthEmail): void {
     );
   }
 
-  after(async () => {
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from,
-        to: [to],
-        subject,
-        text: `${subject}\n\n${url}\n\nIf you did not request this, you can ignore this email.`,
-      }),
-    });
-
-    if (!response.ok) {
-      throw new Error(`Auth email delivery failed with status ${response.status}.`);
-    }
+  const response = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      from,
+      to: [to],
+      subject,
+      text: `${subject}\n\n${url}\n\nIf you did not request this, you can ignore this email.`,
+    }),
   });
+
+  if (!response.ok) {
+    throw new Error(`Auth email delivery failed with status ${response.status}.`);
+  }
 }

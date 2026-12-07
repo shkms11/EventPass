@@ -30,11 +30,25 @@ Open [http://localhost:3000](http://localhost:3000).
    ```bash
    npm run db:migrate
    npm run db:generate
+   npm run db:seed:events
    ```
 
 5. In development, verification and reset links are written to the dev server
    terminal. For production, configure `RESEND_API_KEY`, `AUTH_EMAIL_FROM` with
    a verified sender, and the canonical HTTPS `BETTER_AUTH_URL`.
+6. To enable Google sign-in, create a Google OAuth client and set
+   `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`. Add
+   `http://localhost:3000/api/auth/callback/google` as an authorized redirect
+   URI for local development and the equivalent `/api/auth/callback/google`
+   URI for your production domain.
+
+Event discovery reads records from PostgreSQL, with indexed category/date
+filters and server-side pagination. `db:seed:events` idempotently adds the
+preview listings; set `SEED_SAMPLE_EVENTS_CONFIRM=true` to run that sample-data
+seed in production. In production, apply tracked migrations with
+`npx prisma migrate deploy`.
+Set `REDIS_URL` to enable the optional 60-second event query cache. If Redis is
+unavailable, event reads continue against PostgreSQL.
 
 Authentication uses Better Auth with persisted PostgreSQL sessions. It requires
 verified email addresses, enforces 12–128 character passwords, rate-limits
@@ -87,7 +101,7 @@ src/
   app/                 Next.js routes and route-level metadata
   features/
     auth/              Account UI, sessions, and access policies
-    events/            Event types, sample data, discovery, and filtering
+    events/            Event persistence, query/cache layer, and discovery
     organizers/        Organizer-facing experience
     bookings/          Booking feature boundary
     payments/          Payment feature boundary

@@ -1,7 +1,7 @@
 .page {
   min-height: 100vh;
-  background: #fbfaf7;
-  color: #202a27;
+  background: var(--background);
+  color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, sans-serif;
 }
 
@@ -16,7 +16,7 @@
 }
 
 .eyebrow {
-  color: #ee7655;
+  color: var(--primary);
   font-size: 10px;
   font-weight: 750;
   letter-spacing: 1.65px;
@@ -34,7 +34,7 @@
 .hero > p {
   max-width: 590px;
   margin: 0;
-  color: #75807a;
+  color: var(--muted-foreground);
   font-size: 15px;
   line-height: 1.75;
 }
@@ -47,8 +47,8 @@
   margin-top: 25px;
   padding: 0 17px;
   border-radius: 6px;
-  background: #202a27;
-  color: white;
+  background: var(--primary);
+  color: var(--primary-foreground);
   font-size: 12px;
   font-weight: 650;
   text-decoration: none;
@@ -56,12 +56,12 @@
 }
 
 .primaryLink:hover {
-  background: #394742;
+  background: color-mix(in oklch, var(--primary), var(--foreground) 12%);
 }
 
 .tools {
   padding-block: 44px 85px;
-  border-top: 1px solid #e9e7e0;
+  border-top: 1px solid var(--border);
 }
 
 .sectionHeading h2 {
@@ -80,9 +80,9 @@
 .toolCard {
   min-height: 195px;
   padding: 20px;
-  border: 1px solid #e9e7e0;
-  border-radius: 8px;
-  background: #fffefa;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
 }
 
 .toolIcon {
@@ -91,8 +91,8 @@
   height: 42px;
   place-items: center;
   border-radius: 9px;
-  background: #fbe9e2;
-  color: #d96748;
+  background: var(--accent);
+  color: var(--accent-foreground);
 }
 
 .toolCard h3 {
@@ -103,14 +103,14 @@
 
 .toolCard p {
   margin: 0;
-  color: #75807a;
+  color: var(--muted-foreground);
   font-size: 11px;
   line-height: 1.65;
 }
 
 .previewNote {
   margin: 18px 0 0;
-  color: #8a938c;
+  color: var(--muted-foreground);
   font-size: 11px;
   line-height: 1.6;
 }

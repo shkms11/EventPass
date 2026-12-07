@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, CalendarDays, MapPin, Ticket } from "lucide-react";
 import {
-  events,
   formatEventDate,
   formatEventPrice,
-  getEventBySlug,
 } from "@/features/events/data/events";
+import {
+  getEventBySlug,
+} from "@/features/events/data/event-queries";
 import { SiteFooter } from "@/shared/components/homepage/site-footer";
 import { SiteHeader } from "@/shared/components/homepage/site-header";
 import { notFound } from "next/navigation";
@@ -20,7 +21,7 @@ export async function generateMetadata({
   params,
 }: EventPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const event = getEventBySlug(slug);
+  const event = await getEventBySlug(slug);
 
   if (!event) {
     return { title: "Event not found" };
@@ -32,13 +33,9 @@ export async function generateMetadata({
   };
 }
 
-export function generateStaticParams() {
-  return events.map(({ slug }) => ({ slug }));
-}
-
 export default async function EventDetailPage({ params }: EventPageProps) {
   const { slug } = await params;
-  const event = getEventBySlug(slug);
+  const event = await getEventBySlug(slug);
 
   if (!event) {
     notFound();

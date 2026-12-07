@@ -1,7 +1,7 @@
 .page {
   min-height: 100vh;
-  background: #fbfaf7;
-  color: #202a27;
+  background: var(--background);
+  color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, sans-serif;
 }
 
@@ -15,14 +15,14 @@
 .card {
   width: min(100%, 440px);
   padding: 34px;
-  border: 1px solid #e9e7e0;
-  border-radius: 10px;
-  background: #fffefa;
-  box-shadow: 0 12px 35px rgb(32 42 39 / 5%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2xl);
+  background: var(--card);
+  box-shadow: 0 16px 42px rgb(34 51 44 / 7%);
 }
 
 .eyebrow {
-  color: #ee7655;
+  color: var(--primary);
   font-size: 10px;
   font-weight: 750;
   letter-spacing: 1.5px;
@@ -37,7 +37,7 @@
 
 .intro {
   margin: 0;
-  color: #75807a;
+  color: var(--muted-foreground);
   font-size: 12px;
   line-height: 1.7;
 }
@@ -51,7 +51,7 @@
 .field {
   display: grid;
   gap: 7px;
-  color: #303a35;
+  color: var(--foreground);
   font-size: 11px;
   font-weight: 650;
 }
@@ -60,17 +60,17 @@
   width: 100%;
   min-height: 44px;
   padding: 0 12px;
-  border: 1px solid #deded7;
+  border: 1px solid var(--input);
   border-radius: 6px;
-  background: white;
-  color: #202a27;
+  background: var(--background);
+  color: var(--foreground);
   font: inherit;
   font-size: 13px;
 }
 
 .field input:focus-visible {
-  border-color: #ee7655;
-  outline: 3px solid rgb(238 118 85 / 18%);
+  border-color: var(--ring);
+  outline: 3px solid color-mix(in oklch, var(--ring), transparent 82%);
 }
 
 .passwordInput {
@@ -89,7 +89,7 @@
   transform: translateY(-50%);
   border: 0;
   background: transparent;
-  color: #56625b;
+  color: var(--muted-foreground);
   cursor: pointer;
   font: inherit;
   font-size: 11px;
@@ -97,7 +97,7 @@
 }
 
 .passwordToggle:hover {
-  color: #d96748;
+  color: var(--primary);
 }
 
 .passwordToggle:focus-visible {
@@ -107,7 +107,7 @@
 }
 
 .hint {
-  color: #78817b;
+  color: var(--muted-foreground);
   font-size: 10px;
   font-weight: 400;
 }
@@ -127,7 +127,7 @@
 }
 
 .success {
-  background: #edf9f1;
+  background: color-mix(in oklch, #42a36c, var(--background) 90%);
   color: #236942;
 }
 
@@ -135,8 +135,8 @@
   min-height: 46px;
   border: 0;
   border-radius: 6px;
-  background: #202a27;
-  color: white;
+  background: var(--primary);
+  color: var(--primary-foreground);
   cursor: pointer;
   font: inherit;
   font-size: 12px;
@@ -147,7 +147,7 @@
 }
 
 .submitButton:hover:not(:disabled) {
-  background: #394742;
+  background: color-mix(in oklch, var(--primary), var(--foreground) 12%);
 }
 
 .submitButton:disabled {
@@ -155,25 +155,79 @@
   opacity: 0.65;
 }
 
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0 0;
+  color: #8a938c;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.divider::before,
+.divider::after {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+  content: "";
+}
+
+.googleButton {
+  min-height: 44px;
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--foreground);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.googleButton:hover:not(:disabled) {
+  background: var(--secondary);
+}
+
+.googleButton:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
 .submitButton:focus-visible,
+.googleButton:focus-visible,
 .secondaryLink:focus-visible,
 .switchMode a:focus-visible {
-  outline: 3px solid rgb(238 118 85 / 45%);
+  outline: 3px solid color-mix(in oklch, var(--ring), transparent 45%);
   outline-offset: 3px;
 }
 
 .secondaryLink {
   display: inline-block;
   margin-top: 17px;
-  color: #56625b;
+  color: var(--muted-foreground);
   font-size: 11px;
   font-weight: 600;
   text-decoration: none;
 }
 
+button.secondaryLink {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 0;
+}
+
+button.secondaryLink:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
 .secondaryLink:hover,
 .switchMode a:hover {
-  color: #d96748;
+  color: var(--primary);
 }
 
 .switchMode {
@@ -184,14 +238,14 @@
 }
 
 .switchMode a {
-  color: #202a27;
+  color: var(--foreground);
   font-weight: 700;
   text-decoration: none;
 }
 
 .privacyNote {
   margin: 19px 0 0;
-  color: #8a938c;
+  color: var(--muted-foreground);
   font-size: 10px;
   line-height: 1.6;
   text-align: center;

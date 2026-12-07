@@ -26,7 +26,15 @@ export interface Event {
   featured: boolean;
 }
 
-export const events: Event[] = [
+export interface EventPageData {
+  events: Event[];
+  page: number;
+  pageSize: number;
+  total: number;
+  totalPages: number;
+}
+
+export const sampleEvents: Event[] = [
   {
     slug: "rooftop-sessions-golden-hour",
     title: "Rooftop Sessions: Golden Hour",
@@ -142,10 +150,6 @@ export const events: Event[] = [
     featured: false,
   },
 ];
-
-export function getEventBySlug(slug: string): Event | undefined {
-  return events.find((event) => event.slug === slug);
-}
 
 export function formatEventDate(date: string): string {
   return new Intl.DateTimeFormat("en-US", {

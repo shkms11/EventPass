@@ -1,14 +1,24 @@
+import { redirect } from "next/navigation";
 import { EventDiscovery } from "@/features/events/components/event-discovery";
 import {
   EVENT_CATEGORIES,
   type EventCategory,
 } from "@/features/events/data/events";
+import { getEventPage } from "@/features/events/data/event-queries";
 import { SiteFooter } from "@/shared/components/homepage/site-footer";
 import { SiteHeader } from "@/shared/components/homepage/site-header";
 import styles from "./events.module.css";
 
 interface EventsPageProps {
-  searchParams: Promise<{ category?: string | string[] }>;
+  searchParams: Promise<{
+    category?: string | string[];
+    page?: string | string[];
+    q?: string | string[];
+  }>;
+}
+
+function firstValue(value: string | string[] | undefined): string | undefined {
+  return Array.isArray(value) ? value[0] : value;
 }
 
 function isEventCategory(value: string | undefined): value is EventCategory {
@@ -16,9 +26,35 @@ function isEventCategory(value: string | undefined): value is EventCategory {
 }
 
 export default async function EventsPage({ searchParams }: EventsPageProps) {
-  const { category: categoryParam } = await searchParams;
-  const category = Array.isArray(categoryParam) ? categoryParam[0] : categoryParam;
-  const initialCategory = isEventCategory(category) ? category : undefined;
+  const { category: categoryParam, page: pageParam, q: queryParam } =
+    await searchParams;
+  const categoryValue = firstValue(categoryParam);
+  const query = firstValue(queryParam)?.trim().slice(0, 120) ?? "";
+  const parsedPage = Number(firstValue(pageParam) ?? "1");
+  const page =
+    Number.isSafeInteger(parsedPage) && parsedPage > 0 ? parsedPage : 1;
+  const initialCategory = isEventCategory(categoryValue)
+    ? categoryValue
+    : undefined;
+  const result = await getEventPage({
+    category: initialCategory,
+    query,
+    page,
+  });
+  if (result.page !== page) {
+    const params = new URLSearchParams();
+    if (query) {
+      params.set("q", query);
+    }
+    if (initialCategory) {
+      params.set("category", initialCategory);
+    }
+    if (result.page > 1) {
+      params.set("page", String(result.page));
+    }
+    const search = params.toString();
+    redirect(search ? `/events?${search}` : "/events");
+  }
 
   return (
     <div className={styles.page}>
@@ -32,10 +68,14 @@ export default async function EventsPage({ searchParams }: EventsPageProps) {
             together.
           </p>
         </div>
-        <EventDiscovery initialCategory={initialCategory} />
+        <EventDiscovery
+          initialCategory={initialCategory}
+          initialQuery={query}
+          initialResult={result}
+        />
         <p className={styles.demoNote}>
-          EventPass preview · Listings are sample events while the organizer and
-          booking features are being built.
+          EventPass preview · Event listings are stored in the database; online
+          booking is still in development.
         </p>
       </main>
       <SiteFooter />

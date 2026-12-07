@@ -1,7 +1,7 @@
 .page {
   min-height: 100vh;
-  background: #fbfaf7;
-  color: #202a27;
+  background: var(--background);
+  color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, sans-serif;
 }
 
@@ -17,14 +17,14 @@
   align-items: center;
   gap: 7px;
   margin-bottom: 20px;
-  color: #58635c;
+  color: var(--muted-foreground);
   font-size: 12px;
   font-weight: 650;
   text-decoration: none;
 }
 
 .backLink:hover {
-  color: #d96748;
+  color: var(--primary);
 }
 
 .heroImage {
@@ -42,7 +42,7 @@
   left: 20px;
   padding: 8px 11px;
   border-radius: 4px;
-  background: #fbfaf7;
+  background: var(--background);
   font-size: 10px;
   font-weight: 750;
   text-transform: uppercase;
@@ -58,7 +58,7 @@
 
 .category,
 .ticketLabel {
-  color: #ee7655;
+  color: var(--primary);
   font-size: 10px;
   font-weight: 750;
   letter-spacing: 1.2px;
@@ -76,7 +76,7 @@
 .description {
   max-width: 610px;
   margin: 0;
-  color: #75807a;
+  color: var(--muted-foreground);
   font-size: 14px;
   line-height: 1.8;
 }
@@ -98,28 +98,28 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #202a27;
+  color: var(--foreground);
   font-size: 12px;
   font-weight: 650;
 }
 
 .facts dt svg {
-  color: #ee7655;
+  color: var(--primary);
 }
 
 .facts dd {
   margin: 0;
-  color: #75807a;
+  color: var(--muted-foreground);
   font-size: 12px;
   line-height: 1.6;
 }
 
 .ticketCard {
   padding: 21px;
-  border: 1px solid #e9e7e0;
-  border-radius: 9px;
-  background: #fffefa;
-  box-shadow: 0 8px 25px rgb(32 42 39 / 4%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--card);
+  box-shadow: 0 12px 30px rgb(34 51 44 / 6%);
 }
 
 .price {
@@ -131,7 +131,7 @@
 
 .availability {
   margin: 0 0 18px;
-  color: #75807a;
+  color: var(--muted-foreground);
   font-size: 11px;
 }
 
@@ -140,8 +140,8 @@
   min-height: 45px;
   border: 0;
   border-radius: 6px;
-  background: #202a27;
-  color: white;
+  background: var(--primary);
+  color: var(--primary-foreground);
   font: inherit;
   font-size: 11px;
   font-weight: 650;
@@ -150,7 +150,7 @@
 
 .ticketNote {
   margin: 13px 0 0;
-  color: #8a938c;
+  color: var(--muted-foreground);
   font-size: 10px;
   line-height: 1.6;
 }

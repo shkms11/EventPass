@@ -13,18 +13,72 @@ type AuthMode = "sign-in" | "sign-up";
 export function AuthForm({
   mode,
   passwordReset = false,
+  googleAuthEnabled,
 }: {
   mode: AuthMode;
   passwordReset?: boolean;
+  googleAuthEnabled: boolean;
 }) {
   const router = useRouter();
   const [error, setError] = useState("");
   const [message, setMessage] = useState(
     passwordReset ? "Your password was updated. Sign in with the new password." : "",
   );
+  const [submittedEmail, setSubmittedEmail] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isResending, setIsResending] = useState(false);
+  const [isGoogleSubmitting, setIsGoogleSubmitting] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const isSignUp = mode === "sign-up";
+
+  async function handleGoogleSignIn() {
+    setError("");
+    setMessage("");
+    setIsGoogleSubmitting(true);
+
+    try {
+      const result = await authClient.signIn.social({
+        provider: "google",
+        callbackURL: "/account",
+        errorCallbackURL: isSignUp ? "/sign-up" : "/sign-in",
+      });
+
+      if (result.error) {
+        setError("We couldn't sign you in with Google. Please try again.");
+        setIsGoogleSubmitting(false);
+      }
+    } catch {
+      setError("We couldn't sign you in with Google. Please try again.");
+      setIsGoogleSubmitting(false);
+    }
+  }
+
+  async function resendVerificationEmail() {
+    const email = submittedEmail;
+    if (!email) {
+      setError("Enter your email address first.");
+      return;
+    }
+
+    setError("");
+    setMessage("");
+    setIsResending(true);
+    try {
+      const result = await authClient.sendVerificationEmail({
+        email,
+        callbackURL: "/account",
+      });
+      if (result.error) {
+        setError("We couldn't send another verification email. Please try again.");
+        return;
+      }
+      setMessage("A fresh verification email has been sent. Check your inbox.");
+    } catch {
+      setError("We couldn't send another verification email. Please try again.");
+    } finally {
+      setIsResending(false);
+    }
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -34,6 +88,7 @@ export function AuthForm({
 
     const formData = new FormData(event.currentTarget);
     const email = String(formData.get("email") ?? "").trim();
+    setSubmittedEmail(email);
     const password = String(formData.get("password") ?? "");
 
     try {
@@ -64,7 +119,7 @@ export function AuthForm({
         }
 
         setMessage(
-          "If this email can be registered, check your inbox for a verification link.",
+          "Account created. Check your inbox for a verification link.",
         );
         return;
       }
@@ -189,6 +244,33 @@ export function AuthForm({
                   : "Sign in"}
             </button>
           </form>
+
+          {googleAuthEnabled && (
+            <>
+              <div aria-hidden="true" className={styles.divider}>
+                <span>OR</span>
+              </div>
+              <button
+                className={styles.googleButton}
+                disabled={isGoogleSubmitting || isSubmitting}
+                onClick={handleGoogleSignIn}
+                type="button"
+              >
+                {isGoogleSubmitting ? "Connecting to Google..." : "Continue with Google"}
+              </button>
+            </>
+          )}
+
+          {submittedEmail && (
+            <button
+              className={styles.secondaryLink}
+              disabled={isResending}
+              onClick={resendVerificationEmail}
+              type="button"
+            >
+              {isResending ? "Sending verification email..." : "Resend verification email"}
+            </button>
+          )}
 
           {!isSignUp && (
             <Link className={styles.secondaryLink} href="/forgot-password">

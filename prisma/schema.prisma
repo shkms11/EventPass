@@ -66,6 +66,31 @@ model Verification {
   @@index([identifier])
 }
 
+model Event {
+  id               String   @id @default(cuid())
+  slug             String   @unique
+  title            String
+  category         String
+  startsAt         DateTime
+  startTime        String
+  venue            String
+  neighborhood     String
+  city             String
+  price            Int
+  remainingTickets Int
+  badge            String
+  image            String
+  description      String   @db.Text
+  organizer        String
+  featured         Boolean  @default(false)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([startsAt, slug])
+  @@index([category, startsAt])
+  @@index([featured, startsAt])
+}
+
 model RateLimit {
   id          String @id
   key         String @unique

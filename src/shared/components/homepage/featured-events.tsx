@@ -1,14 +1,13 @@
+import { connection } from "next/server";
 import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
-import {
-  events,
-  formatEventDate,
-  formatEventPrice,
-} from "@/features/events/data/events";
+import { formatEventDate, formatEventPrice } from "@/features/events/data/events";
+import { getFeaturedEvents } from "@/features/events/data/event-queries";
 import styles from "./homepage.module.css";
 
-export function FeaturedEvents() {
-  const featuredEvents = events.filter((event) => event.featured);
+export async function FeaturedEvents() {
+  await connection();
+  const featuredEvents = await getFeaturedEvents();
 
   return (
     <section aria-labelledby="events-heading" className={styles.eventsSection} id="events">

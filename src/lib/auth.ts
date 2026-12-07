@@ -19,6 +19,8 @@ if (!baseURL) {
 }
 
 const trustedOrigin = new URL(baseURL).origin;
+const googleClientId = process.env.GOOGLE_CLIENT_ID;
+const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
 
 export const auth = betterAuth({
   appName: "EventPass",
@@ -29,6 +31,15 @@ export const auth = betterAuth({
     provider: "postgresql",
     transaction: true,
   }),
+  socialProviders:
+    googleClientId && googleClientSecret
+      ? {
+          google: {
+            clientId: googleClientId,
+            clientSecret: googleClientSecret,
+          },
+        }
+      : {},
   emailAndPassword: {
     enabled: true,
     autoSignIn: false,
@@ -37,7 +48,7 @@ export const auth = betterAuth({
     maxPasswordLength: 128,
     revokeSessionsOnPasswordReset: true,
     sendResetPassword: async ({ user, url }) => {
-      sendAuthEmail({
+      await sendAuthEmail({
         to: user.email,
         subject: "Reset your EventPass password",
         url,
@@ -51,7 +62,7 @@ export const auth = betterAuth({
     autoSignInAfterVerification: true,
     expiresIn: 60 * 60,
     sendVerificationEmail: async ({ user, url }) => {
-      sendAuthEmail({
+      await sendAuthEmail({
         to: user.email,
         subject: "Verify your EventPass email",
         url,

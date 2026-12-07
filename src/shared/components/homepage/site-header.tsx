@@ -1,8 +1,17 @@
+"use client";
+
 import Link from "next/link";
-import { ArrowUpRight, Ticket } from "lucide-react";
+import { ArrowUpRight, Menu, Ticket, X } from "lucide-react";
+import { Button } from "@/shared/components/ui/button";
+import { setMobileMenuOpen } from "@/stores/ui-slice";
+import { useAppDispatch, useAppSelector } from "@/stores/hooks";
 import styles from "./homepage.module.css";
 
 export function SiteHeader() {
+  const dispatch = useAppDispatch();
+  const isMenuOpen = useAppSelector((state) => state.ui.mobileMenuOpen);
+  const closeMenu = () => dispatch(setMobileMenuOpen(false));
+
   return (
     <header className={styles.header}>
       <div className={styles.headerInner}>
@@ -13,17 +22,34 @@ export function SiteHeader() {
           <span>eventpass</span>
         </Link>
 
-        <nav aria-label="Main navigation" className={styles.navigation}>
-          <Link href="/events">Explore events</Link>
-          <Link href="/#categories">Categories</Link>
-          <Link href="/organize">For organizers</Link>
+        <nav
+          aria-label="Main navigation"
+          className={`${styles.navigation} ${isMenuOpen ? styles.navigationOpen : ""}`}
+          id="primary-navigation"
+        >
+          <Link href="/events" onClick={closeMenu}>Explore events</Link>
+          <Link href="/#categories" onClick={closeMenu}>Categories</Link>
+          <Link href="/organize" onClick={closeMenu}>For organizers</Link>
         </nav>
 
+        <Button
+          aria-controls="primary-navigation"
+          aria-expanded={isMenuOpen}
+          aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          className={styles.menuToggle}
+          onClick={() => dispatch(setMobileMenuOpen(!isMenuOpen))}
+          size="icon"
+          type="button"
+          variant="ghost"
+        >
+          {isMenuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+        </Button>
+
         <div className={styles.headerActions}>
-          <Link className={styles.headerSignIn} href="/sign-in">
+          <Link className={styles.headerSignIn} href="/sign-in" onClick={closeMenu}>
             Sign in
           </Link>
-          <Link className={styles.headerCta} href="/organize">
+          <Link className={styles.headerCta} href="/organize" onClick={closeMenu}>
             Create an event
             <ArrowUpRight aria-hidden="true" size={16} />
           </Link>

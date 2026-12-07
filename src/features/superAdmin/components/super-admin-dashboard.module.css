@@ -1,7 +1,7 @@
 .page {
   min-height: 100vh;
-  background: #f7f8fa;
-  color: #17211d;
+  background: var(--background);
+  color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, sans-serif;
 }
 
@@ -12,12 +12,12 @@
   justify-content: space-between;
   gap: 20px;
   padding: 14px max(24px, calc((100vw - 1120px) / 2));
-  border-bottom: 1px solid #e5e9e6;
-  background: #fff;
+  border-bottom: 1px solid var(--border);
+  background: var(--card);
 }
 
 .brand {
-  color: #17211d;
+  color: var(--foreground);
   font-size: 19px;
   font-weight: 750;
   letter-spacing: -0.7px;
@@ -26,7 +26,7 @@
 
 .brand span {
   margin-left: 8px;
-  color: #ee7655;
+  color: var(--primary);
   font-size: 9px;
   letter-spacing: 1.4px;
 }
@@ -38,17 +38,17 @@
 }
 
 .header nav a {
-  color: #48534d;
+  color: var(--muted-foreground);
   font-size: 12px;
   font-weight: 600;
 }
 
 .header nav :global(button) {
   padding: 9px 13px;
-  border: 1px solid #dfe4e0;
+  border: 1px solid var(--border);
   border-radius: 6px;
-  background: #fff;
-  color: #17211d;
+  background: var(--card);
+  color: var(--foreground);
   font: inherit;
   font-size: 12px;
   font-weight: 650;
@@ -71,7 +71,7 @@
 
 .eyebrow {
   margin: 0;
-  color: #e16c4b;
+  color: var(--primary);
   font-size: 10px;
   font-weight: 750;
   letter-spacing: 1.5px;
@@ -85,7 +85,7 @@
 
 .intro {
   margin: 0;
-  color: #65716a;
+  color: var(--muted-foreground);
   font-size: 14px;
   line-height: 1.7;
 }
@@ -99,14 +99,14 @@
 }
 
 .success {
-  border: 1px solid #d3eadc;
-  background: #eff9f3;
+  border: 1px solid color-mix(in oklch, #48a36c, var(--border) 60%);
+  background: color-mix(in oklch, #48a36c, var(--background) 92%);
   color: #287247;
 }
 
 .error {
-  border: 1px solid #f1d3c9;
-  background: #fff5f1;
+  border: 1px solid color-mix(in oklch, #c55d46, var(--border) 60%);
+  background: color-mix(in oklch, #c55d46, var(--background) 92%);
   color: #a44a32;
 }
 
@@ -119,14 +119,14 @@
 
 .stat {
   padding: 22px;
-  border: 1px solid #e5e9e6;
-  border-radius: 9px;
-  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--card);
 }
 
 .stat h2 {
   margin: 0;
-  color: #65716a;
+  color: var(--muted-foreground);
   font-size: 12px;
   font-weight: 600;
 }
@@ -141,9 +141,9 @@
 .accounts {
   margin-top: 36px;
   overflow: hidden;
-  border: 1px solid #e5e9e6;
-  border-radius: 9px;
-  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--card);
 }
 
 .accountsHeader {
@@ -152,7 +152,7 @@
   justify-content: space-between;
   gap: 16px;
   padding: 20px 22px;
-  border-bottom: 1px solid #edf0ed;
+  border-bottom: 1px solid var(--border);
 }
 
 .accountsHeader h2 {
@@ -161,7 +161,7 @@
 }
 
 .accountsHeader > span {
-  color: #65716a;
+  color: var(--muted-foreground);
   font-size: 12px;
 }
 
@@ -185,7 +185,7 @@
 .table th,
 .table td {
   padding: 14px 22px;
-  border-bottom: 1px solid #edf0ed;
+  border-bottom: 1px solid var(--border);
   text-align: left;
   vertical-align: middle;
 }
@@ -195,7 +195,7 @@
 }
 
 .table th {
-  color: #65716a;
+  color: var(--muted-foreground);
   font-size: 10px;
   letter-spacing: 0.8px;
   text-transform: uppercase;
@@ -208,7 +208,7 @@
 
 .table td strong + span {
   margin-top: 3px;
-  color: #65716a;
+  color: var(--muted-foreground);
   font-size: 12px;
 }
 
@@ -222,12 +222,12 @@
 }
 
 .verified {
-  background: #eaf7ef;
+  background: color-mix(in oklch, #48a36c, var(--background) 90%);
   color: #287247;
 }
 
 .unverified {
-  background: #fff1ed;
+  background: color-mix(in oklch, #c55d46, var(--background) 90%);
   color: #a44a32;
 }
 
@@ -239,10 +239,10 @@
 .roleForm select,
 .roleForm button {
   min-height: 36px;
-  border: 1px solid #dfe4e0;
+  border: 1px solid var(--border);
   border-radius: 6px;
-  background: #fff;
-  color: #17211d;
+  background: var(--card);
+  color: var(--foreground);
   font: inherit;
   font-size: 12px;
 }
