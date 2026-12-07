@@ -23,6 +23,7 @@ export function AuthForm({
     passwordReset ? "Your password was updated. Sign in with the new password." : "",
   );
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const isSignUp = mode === "sign-up";
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -32,13 +33,18 @@ export function AuthForm({
     setIsSubmitting(true);
 
     const formData = new FormData(event.currentTarget);
-    const email = String(formData.get("email")).trim();
-    const password = String(formData.get("password"));
+    const email = String(formData.get("email") ?? "").trim();
+    const password = String(formData.get("password") ?? "");
 
     try {
       if (isSignUp) {
-        const name = String(formData.get("name")).trim();
-        const confirmPassword = String(formData.get("confirmPassword"));
+        const name = String(formData.get("name") ?? "").trim();
+        const confirmPassword = String(formData.get("confirmPassword") ?? "");
+
+        if (!name) {
+          setError("Enter your name.");
+          return;
+        }
 
         if (password !== confirmPassword) {
           setError("Your passwords don't match.");
@@ -114,23 +120,36 @@ export function AuthForm({
             <label className={styles.field}>
               <span>Email address</span>
               <input
+                autoCapitalize="none"
                 autoComplete="email"
                 maxLength={254}
                 name="email"
                 required
+                spellCheck={false}
                 type="email"
               />
             </label>
             <label className={styles.field}>
               <span>Password</span>
-              <input
-                autoComplete={isSignUp ? "new-password" : "current-password"}
-                maxLength={128}
-                minLength={12}
-                name="password"
-                required
-                type="password"
-              />
+              <span className={styles.passwordInput}>
+                <input
+                  autoComplete={isSignUp ? "new-password" : "current-password"}
+                  maxLength={128}
+                  minLength={isSignUp ? 12 : undefined}
+                  name="password"
+                  required
+                  type={showPassword ? "text" : "password"}
+                />
+                <button
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  aria-pressed={showPassword}
+                  className={styles.passwordToggle}
+                  onClick={() => setShowPassword((visible) => !visible)}
+                  type="button"
+                >
+                  {showPassword ? "Hide" : "Show"}
+                </button>
+              </span>
               {isSignUp && (
                 <span className={styles.hint}>Use at least 12 characters.</span>
               )}
@@ -138,14 +157,16 @@ export function AuthForm({
             {isSignUp && (
               <label className={styles.field}>
                 <span>Confirm password</span>
-                <input
-                  autoComplete="new-password"
-                  maxLength={128}
-                  minLength={12}
-                  name="confirmPassword"
-                  required
-                  type="password"
-                />
+                <span className={styles.passwordInput}>
+                  <input
+                    autoComplete="new-password"
+                    maxLength={128}
+                    minLength={12}
+                    name="confirmPassword"
+                    required
+                    type={showPassword ? "text" : "password"}
+                  />
+                </span>
               </label>
             )}
 
