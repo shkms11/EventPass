@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, Ticket, X } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
 import { setMobileMenuOpen } from "@/stores/ui-slice";
@@ -10,10 +11,47 @@ import styles from "./homepage.module.css";
 export function SiteHeader() {
   const dispatch = useAppDispatch();
   const isMenuOpen = useAppSelector((state) => state.ui.mobileMenuOpen);
+  const [isHeaderHidden, setIsHeaderHidden] = useState(false);
+  const lastScrollY = useRef(0);
   const closeMenu = () => dispatch(setMobileMenuOpen(false));
 
+  useEffect(() => {
+    let frameId = 0;
+
+    const updateHeader = () => {
+      const currentScrollY = window.scrollY;
+      const scrollDistance = currentScrollY - lastScrollY.current;
+
+      if (isMenuOpen) {
+        setIsHeaderHidden(false);
+      } else if (currentScrollY <= 120) {
+        setIsHeaderHidden(false);
+      } else if (scrollDistance > 6) {
+        setIsHeaderHidden(true);
+      } else if (scrollDistance < -6) {
+        setIsHeaderHidden(false);
+      }
+
+      lastScrollY.current = currentScrollY;
+      frameId = 0;
+    };
+
+    const handleScroll = () => {
+      if (!frameId) {
+        frameId = window.requestAnimationFrame(updateHeader);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.cancelAnimationFrame(frameId);
+    };
+  }, [isMenuOpen]);
+
   return (
-    <header className={styles.header}>
+    <header className={`${styles.header} ${isHeaderHidden ? styles.headerHidden : ""}`}>
       <div className={styles.headerInner}>
         <Link aria-label="EventPass home" className={styles.brand} href="/">
           <span className={styles.brandMark}>

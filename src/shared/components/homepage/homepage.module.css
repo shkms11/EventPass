@@ -4,16 +4,30 @@
   --paper: var(--background);
   --accent: oklch(0.65 0.13 38);
   --line: var(--border);
-  overflow: hidden;
+  overflow-x: clip;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-geist-sans), Arial, sans-serif;
 }
 
 .header {
-  position: relative;
+  position: sticky;
+  top: 12px;
   z-index: 2;
-  border-bottom: 1px solid rgb(32 42 39 / 7%);
+  width: auto;
+  margin: 12px 32px 0;
+  border: 1px solid rgb(32 42 39 / 9%);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  box-shadow: 0 10px 32px rgb(34 51 44 / 8%);
+  backdrop-filter: blur(16px);
+  transition:
+    transform 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.headerHidden {
+  transform: translateY(calc(-100% - 20px));
 }
 
 .headerInner,
@@ -886,6 +900,12 @@
 }
 
 @media (max-width: 680px) {
+  .header {
+    top: 8px;
+    margin: 8px 18px 0;
+    border-radius: 14px;
+  }
+
   .headerInner,
   .hero,
   .categorySection,
