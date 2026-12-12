@@ -59,6 +59,17 @@
   background: color-mix(in oklch, var(--primary), var(--foreground) 12%);
 }
 
+.secondaryLink {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  margin: 25px 0 0 14px;
+  color: var(--foreground);
+  font-size: 12px;
+  font-weight: 650;
+  text-underline-offset: 3px;
+}
+
 .tools {
   padding-block: 44px 85px;
   border-top: 1px solid var(--border);
@@ -133,6 +144,10 @@
   .hero h1 {
     font-size: 48px;
     letter-spacing: -3px;
+  }
+
+  .secondaryLink {
+    margin-left: 8px;
   }
 
   .toolGrid {

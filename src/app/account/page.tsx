@@ -45,6 +45,7 @@ export default async function AccountPage({ searchParams }: AccountPageProps) {
           </dl>
           <div className={styles.actions}>
             <Link href="/events">Explore events</Link>
+            <Link href="/organize/create">Create an event</Link>
             {user.role === "organizer" || user.role === "admin" ? (
               <Link href="/organize/dashboard">Organizer dashboard</Link>
             ) : (

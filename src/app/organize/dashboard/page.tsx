@@ -13,13 +13,18 @@ export default async function OrganizerDashboardPage() {
         Welcome, {organizer.name}.
       </h1>
       <p className="mt-4 max-w-xl text-sm leading-7 text-stone-600">
-        Organizer access is checked against the server-side session and
-        server-owned account role. Event publishing and ticket operations are
-        not enabled in this preview.
+        Organizer access is checked against your server-side account. Event
+        listings can be published; ticket sales and attendee management are
+        still in development.
       </p>
-      <Link className="mt-8 inline-flex font-semibold underline" href="/organize">
-        Organizer overview
-      </Link>
+      <div className="mt-8 flex flex-wrap gap-6">
+        <Link className="inline-flex font-semibold underline" href="/organize/create">
+          Create an event
+        </Link>
+        <Link className="inline-flex font-semibold underline" href="/organize">
+          Organizer overview
+        </Link>
+      </div>
     </main>
   );
 }

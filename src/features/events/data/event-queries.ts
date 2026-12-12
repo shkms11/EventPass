@@ -1,5 +1,5 @@
 import "server-only";
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { getRedisClient, reportRedisFailure } from "@/lib/redis";
@@ -47,6 +47,8 @@ interface EventPageQuery {
 
 const PAGE_SIZE = 4;
 const CACHE_TTL_SECONDS = 60;
+const CACHE_REVISION_TTL_SECONDS = 86_400;
+const CACHE_REVISION_KEY = "event:v1:revision";
 
 type EventRecord = NonNullable<Awaited<ReturnType<typeof prisma.event.findUnique>>>;
 
@@ -77,11 +79,14 @@ async function getCached<T>(
 ): Promise<T> {
   const redis = getRedisClient();
   let canWriteCache = true;
+  let cacheKey = key;
 
   if (redis) {
     let cached: string | null = null;
     try {
-      cached = await redis.get(key);
+      const revision = await redis.get(CACHE_REVISION_KEY);
+      cacheKey = `${key}:${revision ?? "0"}`;
+      cached = await redis.get(cacheKey);
     } catch (error) {
       reportRedisFailure(error);
       canWriteCache = false;
@@ -112,7 +117,7 @@ async function getCached<T>(
 
   if (redis && canWriteCache) {
     try {
-      await redis.set(key, JSON.stringify(result), "EX", CACHE_TTL_SECONDS);
+      await redis.set(cacheKey, JSON.stringify(result), "EX", CACHE_TTL_SECONDS);
     } catch (error) {
       reportRedisFailure(error);
     }
@@ -194,4 +199,22 @@ export async function getEventBySlug(slug: string): Promise<Event | null> {
     const record = await prisma.event.findUnique({ where: { slug } });
     return record ? toEvent(record) : null;
   });
+}
+
+export async function invalidateEventCache(): Promise<void> {
+  const redis = getRedisClient();
+  if (!redis) {
+    return;
+  }
+
+  try {
+    await redis.set(
+      CACHE_REVISION_KEY,
+      randomUUID(),
+      "EX",
+      CACHE_REVISION_TTL_SECONDS,
+    );
+  } catch (error) {
+    reportRedisFailure(error);
+  }
 }

@@ -8,16 +8,17 @@ datasource db {
 }
 
 model User {
-  id            String    @id
-  name          String
-  email         String    @unique
-  emailVerified Boolean   @default(false)
-  image         String?
-  role          String    @default("attendee")
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
-  sessions      Session[]
-  accounts      Account[]
+  id              String    @id
+  name            String
+  email           String    @unique
+  emailVerified   Boolean   @default(false)
+  image           String?
+  role            String    @default("attendee")
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  sessions        Session[]
+  accounts        Account[]
+  organizedEvents Event[]   @relation("EventOrganizer")
 }
 
 model Session {
@@ -82,6 +83,8 @@ model Event {
   image            String
   description      String   @db.Text
   organizer        String
+  organizerId      String?
+  organizerUser    User?    @relation("EventOrganizer", fields: [organizerId], references: [id], onDelete: SetNull)
   featured         Boolean  @default(false)
   createdAt        DateTime @default(now())
   updatedAt        DateTime @updatedAt
@@ -89,6 +92,7 @@ model Event {
   @@index([startsAt, slug])
   @@index([category, startsAt])
   @@index([featured, startsAt])
+  @@index([organizerId, startsAt])
 }
 
 model RateLimit {

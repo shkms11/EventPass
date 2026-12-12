@@ -39,9 +39,12 @@ export function OrganizerOverview() {
             EventPass is being built to take the busywork out of bringing people
             together—from your first event page to the last guest checked in.
           </p>
-          <Link className={styles.primaryLink} href="/events">
-            Explore the event experience
+          <Link className={styles.primaryLink} href="/organize/create">
+            Create an event
             <ArrowRight aria-hidden="true" size={17} />
+          </Link>
+          <Link className={styles.secondaryLink} href="/events">
+            Explore events
           </Link>
         </section>
 
@@ -62,9 +65,8 @@ export function OrganizerOverview() {
             ))}
           </div>
           <p className={styles.previewNote}>
-            Organizer accounts, ticket sales, and attendee management are planned
-            feature areas; this portfolio preview does not accept events or
-            payments yet.
+            Event listings can be created by signed-in accounts. Ticket sales
+            and online payments are not available yet.
           </p>
         </section>
       </main>

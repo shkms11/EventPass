@@ -31,7 +31,7 @@ vi.mock("@/lib/redis", () => ({
 
 import { prisma } from "@/lib/prisma";
 import { getRedisClient, reportRedisFailure } from "@/lib/redis";
-import { getEventPage } from "./event-queries";
+import { getEventPage, invalidateEventCache } from "./event-queries";
 
 describe("getEventPage", () => {
   beforeEach(() => {
@@ -110,21 +110,28 @@ describe("getEventPage", () => {
 
   it("uses a valid cached result without querying PostgreSQL", async () => {
     vi.mocked(getRedisClient).mockReturnValue(redisClientMock);
-    redisClientMock.get.mockResolvedValue(
-      JSON.stringify({
-        events: [],
-        page: 1,
-        pageSize: 4,
-        total: 0,
-        totalPages: 1,
-      }),
-    );
+    redisClientMock.get
+      .mockResolvedValueOnce("revision-1")
+      .mockResolvedValueOnce(
+        JSON.stringify({
+          events: [],
+          page: 1,
+          pageSize: 4,
+          total: 0,
+          totalPages: 1,
+        }),
+      );
 
     await expect(getEventPage()).resolves.toMatchObject({
       page: 1,
       total: 0,
       events: [],
     });
+    expect(redisClientMock.get).toHaveBeenNthCalledWith(1, "event:v1:revision");
+    expect(redisClientMock.get).toHaveBeenNthCalledWith(
+      2,
+      expect.stringContaining(":revision-1"),
+    );
     expect(prisma.event.count).not.toHaveBeenCalled();
   });
 
@@ -151,5 +158,18 @@ describe("getEventPage", () => {
     expect(reportRedisFailure).toHaveBeenCalledWith(redisError);
     expect(prisma.event.count).toHaveBeenCalled();
     expect(redisClientMock.set).not.toHaveBeenCalled();
+  });
+
+  it("advances the event cache revision after event mutations", async () => {
+    vi.mocked(getRedisClient).mockReturnValue(redisClientMock);
+
+    await invalidateEventCache();
+
+    expect(redisClientMock.set).toHaveBeenCalledWith(
+      "event:v1:revision",
+      expect.any(String),
+      "EX",
+      86_400,
+    );
   });
 });

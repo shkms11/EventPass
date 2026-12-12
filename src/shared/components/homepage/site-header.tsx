@@ -87,7 +87,7 @@ export function SiteHeader() {
           <Link className={styles.headerSignIn} href="/sign-in" onClick={closeMenu}>
             Sign in
           </Link>
-          <Link className={styles.headerCta} href="/organize" onClick={closeMenu}>
+          <Link className={styles.headerCta} href="/organize/create" onClick={closeMenu}>
             Create an event
             <ArrowUpRight aria-hidden="true" size={16} />
           </Link>
