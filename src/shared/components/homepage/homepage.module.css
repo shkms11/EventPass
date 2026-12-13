@@ -1082,6 +1082,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .header,
   .navigation a,
   .footerLinks a,
   .headerCta,
